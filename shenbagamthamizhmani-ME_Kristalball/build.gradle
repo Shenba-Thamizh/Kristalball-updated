@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium
+    implementation 'org.seleniumhq.selenium:selenium-java:4.20.0'
+
+    // WebDriverManager
+    implementation 'io.github.bonigarcia:webdrivermanager:5.8.0'
+
+    // TestNG
+    
+    implementation 'org.testng:testng:7.10.2'
+    //testImplementation 'org.testng:testng:7.7.0'
+
+    // Logging (optional)
+    implementation 'org.slf4j:slf4j-simple:2.0.13'
+
+    // Log4j 2
+    implementation 'org.apache.logging.log4j:log4j-api:2.23.1'
+    implementation 'org.apache.logging.log4j:log4j-core:2.23.1'
+
+    // Extent Reports
+    implementation 'com.aventstack:extentreports:5.1.1'
+
+    // Commons IO (needed for screenshot saving)
+    implementation 'commons-io:commons-io:2.15.1'
+}
+
+test {
+    useTestNG() {
+        suites 'testng.xml'
+    }
+    ignoreFailures = true
+    testLogging {
+        events "passed", "failed", "skipped"
+    }
+    reports {
+        html.enabled = true
+        junitXml.enabled = true
+    }
+}
